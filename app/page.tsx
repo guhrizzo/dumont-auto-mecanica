@@ -15,6 +15,8 @@ import { site } from "../lib/site";
 
 const directions = "https://www.google.com/maps/search/?api=1&query=" +
   encodeURIComponent(`${site.name}, ${site.address.street}, ${site.address.city}, ${site.address.state}`);
+const rizzoWhatsAppUrl = "https://wa.me/5514997567621?text=" +
+  encodeURIComponent("Olá, Gustavo! Cheguei pelo site da Dumont Auto Mecânica, gostei do trabalho e gostaria de conversar com você.");
 const services = [
   ["Revisão preventiva", "Vai viajar ou está na hora da revisão? Conte à oficina a quilometragem e o histórico do carro para orientar a avaliação."],
   ["Diagnóstico automotivo", "Luz no painel, ruído ou perda de desempenho? Descreva quando o sintoma aparece para ajudar a investigar a causa."],
@@ -113,7 +115,7 @@ export default function Home() {
         </div>
         <p className="footer-credit">
           Desenvolvido por
-          <a href="https://rizzoweb.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Gustavo Rizzo, RizzoWeb">
+          <a href={rizzoWhatsAppUrl} target="_blank" rel="noopener noreferrer" aria-label="Gustavo Rizzo no WhatsApp comercial">
             <svg aria-hidden="true" width="24" height="24" viewBox="0 0 256 256">
               <path d="M42 48H190L65 120H190L65 192H134" fill="none" stroke="#14161f" strokeWidth="34" strokeLinejoin="miter" strokeMiterlimit="2" />
               <circle cx="192" cy="192" r="28" fill="#2563eb" />
@@ -122,6 +124,9 @@ export default function Home() {
           </a>
         </p>
       </footer>
+      <a className="floating-whatsapp" href={site.whatsappUrl} target="_blank" rel="noopener noreferrer" aria-label="Falar com a Dumont pelo WhatsApp">
+        <IconBrandWhatsapp aria-hidden="true" size={30} stroke={1.7} />
+      </a>
       <Motion />
     </>
   );

@@ -116,9 +116,9 @@ a:focus-visible, summary:focus-visible { outline: 2px solid currentColor; outlin
 }
 .hero-actions { width: fit-content; }
 .hero .button-red:focus-visible { outline-color: white; }
-.photo-link { display: flex; align-items: center; justify-content: center; gap: 9px; min-height: 45px; margin-right: 62px; font-size: 12px; font-weight: 800; }
+.photo-link { display: flex; align-items: center; justify-content: center; gap: 9px; min-height: 45px; margin-right: 134px; font-size: 12px; font-weight: 800; }
 .photo-link:hover { color: #ff9294; }
-.hero-video-toggle { position: absolute; z-index: 4; right: var(--hero-inset); bottom: var(--hero-bottom); display: grid; place-items: center; width: 45px; height: 45px; border: 1px solid #ffffff80; background: #110e0d5c; color: white; cursor: pointer; }
+.hero-video-toggle { position: absolute; z-index: 4; right: calc(var(--hero-inset) + 72px); bottom: var(--hero-bottom); display: grid; place-items: center; width: 45px; height: 45px; border: 1px solid #ffffff80; background: #110e0d5c; color: white; cursor: pointer; }
 .hero-video-toggle:hover { background: #110e0ded; }
 .hero-reveal { position: relative; z-index: 4; margin-top: calc(-1 * var(--hero-overlap)); background: var(--paper); }
 
@@ -156,12 +156,30 @@ a:focus-visible, summary:focus-visible { outline: 2px solid currentColor; outlin
 .contact-info p { margin: 0; }
 .contact-info a { display: inline-flex; gap: 8px; align-items: center; font-weight: 800; text-decoration: underline; text-underline-offset: 4px; }
 .contact-info address + a { margin-top: 10px; }
+.footer { padding-bottom: 70px; }
 .footer-main { min-height: 108px; gap: 12px; }
 .footer p { margin: 0; font-size: 11px; color: var(--faded); }
 .footer-credit { display: flex; justify-content: flex-end; align-items: center; gap: 7px; min-height: 64px; padding-block: 12px; border-top: 1px solid var(--rule); }
 .footer-credit a { display: inline-flex; align-items: center; gap: 6px; }
 .footer-credit a span { text-decoration: underline; text-underline-offset: 3px; }
 .footer-credit a:hover { color: var(--ink); }
+.floating-whatsapp {
+  position: fixed;
+  z-index: 10;
+  right: max(clamp(16px, 3vw, 30px), env(safe-area-inset-right));
+  bottom: calc(20px + env(safe-area-inset-bottom));
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: #16a653;
+  color: white;
+  box-shadow: 0 5px 18px #11291f36, 0 0 0 10px #17aa5524;
+  transition: background .2s, box-shadow .2s;
+}
+.floating-whatsapp:hover { background: #087f3d; box-shadow: 0 5px 20px #11291f4d, 0 0 0 10px #17aa5530; }
+.floating-whatsapp:focus-visible { outline-color: #087f3d; outline-offset: 5px; }
 
 .intro-screen { visibility: hidden; position: fixed; inset: 0; z-index: 15; display: grid; place-items: center; background: var(--red); color: white; pointer-events: none; }
 .intro-screen[data-playing="false"] { visibility: hidden !important; }
@@ -187,8 +205,9 @@ a:focus-visible, summary:focus-visible { outline: 2px solid currentColor; outlin
   .hero-content { column-gap: 8px; }
   .hero-title { font-size: clamp(1.9rem, 10.2vw, 4.6rem); }
   .hero-title .hero-signature { font-size: clamp(1.25rem, 6.1vw, 2.8rem); }
-  .photo-link { gap: 4px; margin-right: 52px; font-size: 11px; }
+  .photo-link { bottom: 72px; gap: 4px; margin-right: 52px; font-size: 11px; }
   .photo-link svg { width: 16px; }
+  .hero-video-toggle { right: var(--hero-inset); bottom: calc(var(--hero-bottom) + 72px); }
   .hero-actions .button { min-height: 45px; padding-inline: 9px; gap: 4px; font-size: 12px; }
   .hero-actions .button svg { width: 16px; }
   .section-heading, .contact-main { align-items: start; flex-direction: column; }
@@ -201,6 +220,7 @@ a:focus-visible, summary:focus-visible { outline: 2px solid currentColor; outlin
   .contact-main { display: flex; gap: 23px; margin-bottom: 33px; }
   .contact-info { grid-template-columns: 1fr; }
   .footer-main { min-height: 84px; flex-wrap: wrap; }
+  .floating-whatsapp { width: 56px; height: 56px; }
 }
 @media (max-width: 390px) {
   .masthead nav { gap: 8px; font-size: 11px; }
