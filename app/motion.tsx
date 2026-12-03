@@ -15,11 +15,12 @@ export function Motion() {
     const media = gsap.matchMedia();
     media.add("(prefers-reduced-motion: no-preference)", () => {
       const desktop = window.matchMedia("(pointer: fine)").matches;
-      const lenis = desktop ? new Lenis({ anchors: true }) : null;
+      const lenis = desktop ? new Lenis({ anchors: true, autoRaf: false, lerp: 0.075 }) : null;
       const tick = (time: number) => lenis?.raf(time * 1000);
 
       if (lenis) {
         lenis.on("scroll", ScrollTrigger.update);
+        gsap.ticker.lagSmoothing(0);
         gsap.ticker.add(tick);
       }
 
