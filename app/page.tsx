@@ -10,6 +10,7 @@ import {
 } from "@tabler/icons-react";
 import { Motion } from "./motion";
 import { HeroVideo } from "./hero-video";
+import { FloatingWhatsApp } from "./floating-whatsapp";
 import { Wordmark } from "./wordmark";
 import { site } from "../lib/site";
 
@@ -59,6 +60,7 @@ export default function Home() {
               <a className="photo-link" href="#servicos">Ver serviços <IconArrowDown aria-hidden="true" size={20} stroke={1.7} /></a>
             </div>
           </section>
+          <FloatingWhatsApp href={site.whatsappUrl} />
         </div>
 
         <section className="service-section hero-reveal" id="servicos" aria-labelledby="services-title">
@@ -124,9 +126,6 @@ export default function Home() {
           </a>
         </p>
       </footer>
-      <a className="floating-whatsapp" href={site.whatsappUrl} target="_blank" rel="noopener noreferrer" aria-label="Falar com a Dumont pelo WhatsApp">
-        <IconBrandWhatsapp aria-hidden="true" size={30} stroke={1.7} />
-      </a>
       <Motion />
     </>
   );

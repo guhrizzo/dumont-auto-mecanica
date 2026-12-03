@@ -51,7 +51,9 @@ a:focus-visible, summary:focus-visible { outline: 2px solid currentColor; outlin
 .button-white:focus-visible { outline-color: white; }
 
 .hero-stage, .hero-reveal { --hero-overlap: 100dvh; }
+.hero-stage { position: relative; }
 .hero-stage::after { content: ""; display: block; height: var(--hero-overlap); }
+.hero-visibility-area { position: absolute; top: 0; left: 0; width: 1px; height: 100dvh; pointer-events: none; }
 .hero {
   --hero-inset: max(4.5vw, calc((100% - 1320px) / 2));
   --hero-bottom: clamp(22px, 3.8vw, 54px);
@@ -116,9 +118,9 @@ a:focus-visible, summary:focus-visible { outline: 2px solid currentColor; outlin
 }
 .hero-actions { width: fit-content; }
 .hero .button-red:focus-visible { outline-color: white; }
-.photo-link { display: flex; align-items: center; justify-content: center; gap: 9px; min-height: 45px; margin-right: 134px; font-size: 12px; font-weight: 800; }
+.photo-link { display: flex; align-items: center; justify-content: center; gap: 9px; min-height: 45px; margin-right: 62px; font-size: 12px; font-weight: 800; }
 .photo-link:hover { color: #ff9294; }
-.hero-video-toggle { position: absolute; z-index: 4; right: calc(var(--hero-inset) + 72px); bottom: var(--hero-bottom); display: grid; place-items: center; width: 45px; height: 45px; border: 1px solid #ffffff80; background: #110e0d5c; color: white; cursor: pointer; }
+.hero-video-toggle { position: absolute; z-index: 4; right: var(--hero-inset); bottom: var(--hero-bottom); display: grid; place-items: center; width: 45px; height: 45px; border: 1px solid #ffffff80; background: #110e0d5c; color: white; cursor: pointer; }
 .hero-video-toggle:hover { background: #110e0ded; }
 .hero-reveal { position: relative; z-index: 4; margin-top: calc(-1 * var(--hero-overlap)); background: var(--paper); }
 
@@ -180,6 +182,21 @@ a:focus-visible, summary:focus-visible { outline: 2px solid currentColor; outlin
 }
 .floating-whatsapp:hover { background: #087f3d; box-shadow: 0 5px 20px #11291f4d, 0 0 0 10px #17aa5530; }
 .floating-whatsapp:focus-visible { outline-color: #087f3d; outline-offset: 5px; }
+.floating-whatsapp::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  pointer-events: none;
+  border: 2px solid #16a65380;
+  border-radius: inherit;
+  opacity: 0;
+  animation: whatsapp-pulse 3.8s ease-out .4s infinite;
+}
+@keyframes whatsapp-pulse {
+  0% { opacity: 0; transform: scale(1); }
+  12% { opacity: .65; }
+  55%, 100% { opacity: 0; transform: scale(1.24); }
+}
 
 .intro-screen { visibility: hidden; position: fixed; inset: 0; z-index: 15; display: grid; place-items: center; background: var(--red); color: white; pointer-events: none; }
 .intro-screen[data-playing="false"] { visibility: hidden !important; }
@@ -205,9 +222,8 @@ a:focus-visible, summary:focus-visible { outline: 2px solid currentColor; outlin
   .hero-content { column-gap: 8px; }
   .hero-title { font-size: clamp(1.9rem, 10.2vw, 4.6rem); }
   .hero-title .hero-signature { font-size: clamp(1.25rem, 6.1vw, 2.8rem); }
-  .photo-link { bottom: 72px; gap: 4px; margin-right: 52px; font-size: 11px; }
+  .photo-link { gap: 4px; margin-right: 52px; font-size: 11px; }
   .photo-link svg { width: 16px; }
-  .hero-video-toggle { right: var(--hero-inset); bottom: calc(var(--hero-bottom) + 72px); }
   .hero-actions .button { min-height: 45px; padding-inline: 9px; gap: 4px; font-size: 12px; }
   .hero-actions .button svg { width: 16px; }
   .section-heading, .contact-main { align-items: start; flex-direction: column; }
@@ -239,6 +255,7 @@ a:focus-visible, summary:focus-visible { outline: 2px solid currentColor; outlin
   .intro-screen { display: none; }
   .hero-stage, .hero-reveal { --hero-overlap: 0px; }
   .hero { position: relative; }
+  .floating-whatsapp::after { animation: none; }
 }
 @media (pointer: coarse) and (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
