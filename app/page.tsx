@@ -105,13 +105,22 @@ export default function Home() {
           </div>
         </section>
       </main>
-      <footer className="wrap footer flex items-center justify-between">
-        <a href="#inicio" aria-label="Dumont Auto Mecânica, início"><Wordmark /></a>
-        <p>
-          <span className="block">Feito pela <strong>RizzoWeb</strong></span>
-          <span className="block">Imagens ilustrativas.</span>
+      <footer className="wrap footer">
+        <div className="footer-main flex items-center justify-between">
+          <a href="#inicio" aria-label="Dumont Auto Mecânica, início"><Wordmark /></a>
+          <p>Imagens ilustrativas.</p>
+          <a className="text-link" href="#inicio">Voltar ao topo <IconArrowUp aria-hidden="true" size={16} /></a>
+        </div>
+        <p className="footer-credit">
+          Desenvolvido por
+          <a href="https://rizzoweb.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Gustavo Rizzo, RizzoWeb">
+            <svg aria-hidden="true" width="24" height="24" viewBox="0 0 256 256">
+              <path d="M42 48H190L65 120H190L65 192H134" fill="none" stroke="#14161f" strokeWidth="34" strokeLinejoin="miter" strokeMiterlimit="2" />
+              <circle cx="192" cy="192" r="28" fill="#2563eb" />
+            </svg>
+            <span>Gustavo Rizzo</span>
+          </a>
         </p>
-        <a className="text-link" href="#inicio">Voltar ao topo <IconArrowUp aria-hidden="true" size={16} /></a>
       </footer>
       <Motion />
     </>

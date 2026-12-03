@@ -156,8 +156,12 @@ a:focus-visible, summary:focus-visible { outline: 2px solid currentColor; outlin
 .contact-info p { margin: 0; }
 .contact-info a { display: inline-flex; gap: 8px; align-items: center; font-weight: 800; text-decoration: underline; text-underline-offset: 4px; }
 .contact-info address + a { margin-top: 10px; }
-.footer { min-height: 108px; gap: 12px; }
+.footer-main { min-height: 108px; gap: 12px; }
 .footer p { margin: 0; font-size: 11px; color: var(--faded); }
+.footer-credit { display: flex; justify-content: flex-end; align-items: center; gap: 7px; min-height: 64px; padding-block: 12px; border-top: 1px solid var(--rule); }
+.footer-credit a { display: inline-flex; align-items: center; gap: 6px; }
+.footer-credit a span { text-decoration: underline; text-underline-offset: 3px; }
+.footer-credit a:hover { color: var(--ink); }
 
 .intro-screen { visibility: hidden; position: fixed; inset: 0; z-index: 15; display: grid; place-items: center; background: var(--red); color: white; pointer-events: none; }
 .intro-screen[data-playing="false"] { visibility: hidden !important; }
@@ -196,7 +200,7 @@ a:focus-visible, summary:focus-visible { outline: 2px solid currentColor; outlin
   .service-list summary { min-height: 63px; }
   .contact-main { display: flex; gap: 23px; margin-bottom: 33px; }
   .contact-info { grid-template-columns: 1fr; }
-  .footer { min-height: 84px; flex-wrap: wrap; }
+  .footer-main { min-height: 84px; flex-wrap: wrap; }
 }
 @media (max-width: 390px) {
   .masthead nav { gap: 8px; font-size: 11px; }
