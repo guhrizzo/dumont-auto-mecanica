@@ -178,8 +178,13 @@ a:focus-visible, summary:focus-visible { outline: 2px solid currentColor; outlin
   background: #16a653;
   color: white;
   box-shadow: 0 5px 18px #11291f36, 0 0 0 10px #17aa5524;
-  transition: background .2s, box-shadow .2s;
+  visibility: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(9px);
+  transition: opacity .36s ease, transform .36s ease-out, visibility 0s linear .36s, background .2s, box-shadow .2s;
 }
+.floating-whatsapp[data-visible="true"] { visibility: visible; pointer-events: auto; opacity: 1; transform: none; transition-delay: 0s; }
 .floating-whatsapp:hover { background: #087f3d; box-shadow: 0 5px 20px #11291f4d, 0 0 0 10px #17aa5530; }
 .floating-whatsapp:focus-visible { outline-color: #087f3d; outline-offset: 5px; }
 .floating-whatsapp::after {
@@ -190,8 +195,8 @@ a:focus-visible, summary:focus-visible { outline: 2px solid currentColor; outlin
   border: 2px solid #16a65380;
   border-radius: inherit;
   opacity: 0;
-  animation: whatsapp-pulse 3.8s ease-out .4s infinite;
 }
+.floating-whatsapp[data-visible="true"]::after { animation: whatsapp-pulse 3.8s ease-out .65s infinite; }
 @keyframes whatsapp-pulse {
   0% { opacity: 0; transform: scale(1); }
   12% { opacity: .65; }
@@ -255,7 +260,8 @@ a:focus-visible, summary:focus-visible { outline: 2px solid currentColor; outlin
   .intro-screen { display: none; }
   .hero-stage, .hero-reveal { --hero-overlap: 0px; }
   .hero { position: relative; }
-  .floating-whatsapp::after { animation: none; }
+  .floating-whatsapp { transition: none !important; }
+  .floating-whatsapp[data-visible="true"]::after { animation: none; }
 }
 @media (pointer: coarse) and (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }

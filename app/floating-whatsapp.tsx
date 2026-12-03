@@ -19,11 +19,17 @@ export function FloatingWhatsApp({ href }: { href: string }) {
   return (
     <>
       <span ref={heroArea} className="hero-visibility-area" aria-hidden="true" />
-      {visible && (
-        <a className="floating-whatsapp" href={href} target="_blank" rel="noopener noreferrer" aria-label="Falar com a Dumont pelo WhatsApp">
-          <IconBrandWhatsapp aria-hidden="true" size={30} stroke={1.7} />
-        </a>
-      )}
+      <a
+        className="floating-whatsapp"
+        data-visible={visible}
+        inert={!visible}
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Falar com a Dumont pelo WhatsApp"
+      >
+        <IconBrandWhatsapp aria-hidden="true" size={30} stroke={1.7} />
+      </a>
     </>
   );
 }
