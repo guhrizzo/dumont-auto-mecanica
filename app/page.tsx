@@ -66,9 +66,8 @@ export default function Home() {
         <section className="service-section hero-reveal" id="servicos" aria-labelledby="services-title">
           <div className="wrap">
             <div className="section-marker" data-reveal><span className="marker-line" /> SERVIÇOS</div>
-            <div className="section-heading flex justify-between" data-reveal>
+            <div className="section-heading" data-reveal>
               <h2 className="display" id="services-title">O que seu carro<br className="desktop-break" /> precisa?</h2>
-              <p>Da manutenção de rotina à investigação daquele barulho que apareceu do nada.</p>
             </div>
             <div className="service-grid">
               <figure className="detail-photo" data-reveal>
@@ -76,7 +75,12 @@ export default function Home() {
                 <figcaption>MANUTENÇÃO AUTOMOTIVA</figcaption>
               </figure>
               <div className="service-list" data-reveal>
-                {services.map(([name, description]) => <details key={name}><summary><span>{name}</span><IconPlus aria-hidden="true" size={23} stroke={1.6} /></summary><p>{description}</p></details>)}
+                {services.map(([name, description]) => (
+                  <details key={name}>
+                    <summary><span>{name}</span><IconPlus aria-hidden="true" size={23} stroke={1.6} /></summary>
+                    <div className="service-answer"><p>{description}</p></div>
+                  </details>
+                ))}
                 <a className="text-link" href={site.whatsappUrl} target="_blank" rel="noopener noreferrer">Consultar um serviço <IconArrowUpRight aria-hidden="true" size={18} /></a>
               </div>
             </div>
