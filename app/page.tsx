@@ -43,10 +43,13 @@ export default function Home() {
             </header>
             <div className="wrap hero-content">
               <div className="hero-kicker flex items-center justify-between"><span><i /> OFICINA MECÂNICA</span><span className="hero-location">PEDERNEIRAS, SP <IconMapPin aria-hidden="true" size={13} /></span></div>
-              <div className="hero-copy" data-intro>
-                <h1 id="hero-title" className="display hero-title" tabIndex={-1}>DUMONT</h1>
-                <p className="display hero-line">Seu carro. Em boas mãos.</p>
-                <p className="body-copy">Manutenção e reparo automotivo no Centro de Pederneiras.</p>
+              <div className="hero-copy">
+                <h1 id="hero-title" className="hero-title" tabIndex={-1} data-intro>
+                  <span>Seu carro.</span>
+                  <span>Em boas mãos.</span>
+                  <span className="hero-signature">Dumont Auto Mecânica</span>
+                </h1>
+                <p className="sr-only">Manutenção e reparo automotivo no Centro de Pederneiras.</p>
               </div>
               <div className="hero-actions" data-intro>
                 <a href={site.whatsappUrl} className="button button-red" target="_blank" rel="noopener noreferrer">Agendar avaliação <IconArrowUpRight aria-hidden="true" size={20} /></a>
