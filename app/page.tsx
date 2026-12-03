@@ -90,9 +90,9 @@ export default function Home() {
 
         <section className="about-section" id="oficina" aria-labelledby="about-title">
           <div className="wrap about-grid">
-            <div className="section-marker about-label" data-reveal><span className="marker-line" /> A OFICINA</div>
+            <div className="section-marker" data-reveal><span className="marker-line" /> A OFICINA</div>
             <div className="about-copy" data-reveal>
-              <h2 className="display" id="about-title">No Centro de<br />Pederneiras.</h2>
+              <h2 className="display" id="about-title">No Centro de Pederneiras.</h2>
               <p>A Dumont é uma oficina de manutenção e reparo automotivo. Acompanhe o dia a dia da oficina no Instagram ou fale com a equipe para agendar uma avaliação.</p>
               <a href={site.instagramUrl} className="text-link" target="_blank" rel="noopener noreferrer"><IconBrandInstagram aria-hidden="true" size={20} /> Acompanhar no Instagram <IconArrowUpRight aria-hidden="true" size={17} /></a>
             </div>
