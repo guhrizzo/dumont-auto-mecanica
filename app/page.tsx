@@ -25,26 +25,26 @@ const services = [
 export default function Home() {
   return (
     <>
-      <a className="skip-link" href="#conteudo">Pular para o conteúdo</a>
-      <header className="wrap masthead" id="inicio">
-        <a href="#inicio" aria-label="Dumont Auto Mecânica, início"><Wordmark /></a>
-        <nav aria-label="Menu principal" className="flex items-center">
-          <a href="#servicos">Serviços</a><a href="#oficina">A oficina</a><a href="#contato" className="nav-contact">Contato</a>
-        </nav>
-        <a href={site.whatsappUrl} className="button button-top" aria-label="Chamar no WhatsApp" target="_blank" rel="noopener noreferrer"><IconBrandWhatsapp aria-hidden="true" size={17} /> <span>WhatsApp</span><IconArrowUpRight aria-hidden="true" className="top-arrow" size={15} /></a>
-      </header>
+      <a className="skip-link" href="#hero-title">Pular para o conteúdo</a>
       <main id="conteudo">
-        <div className="hero-stage">
+        <div className="hero-stage" id="inicio">
           <section className="hero" aria-labelledby="hero-title">
             <div className="hero-visual">
               <Image src="/oficina.webp" alt="" fill preload sizes="100vw" />
             </div>
             <HeroVideo />
             <div className="hero-shade" aria-hidden="true" />
+            <header className="wrap masthead">
+              <a href="#inicio" aria-label="Dumont Auto Mecânica, início"><Wordmark /></a>
+              <nav aria-label="Menu principal" className="flex items-center">
+                <a href="#servicos">Serviços</a><a href="#oficina">A oficina</a><a href="#contato" className="nav-contact">Contato</a>
+              </nav>
+              <a href={site.whatsappUrl} className="button button-top" aria-label="Chamar no WhatsApp" target="_blank" rel="noopener noreferrer"><IconBrandWhatsapp aria-hidden="true" size={17} /> <span>WhatsApp</span><IconArrowUpRight aria-hidden="true" className="top-arrow" size={15} /></a>
+            </header>
             <div className="wrap hero-content">
               <div className="hero-kicker flex items-center justify-between"><span><i /> OFICINA MECÂNICA</span><span className="hero-location">PEDERNEIRAS, SP <IconMapPin aria-hidden="true" size={13} /></span></div>
               <div className="hero-copy" data-intro>
-                <h1 id="hero-title" className="display hero-title">DUMONT</h1>
+                <h1 id="hero-title" className="display hero-title" tabIndex={-1}>DUMONT</h1>
                 <p className="display hero-line">Seu carro. Em boas mãos.</p>
                 <p className="body-copy">Manutenção e reparo automotivo no Centro de Pederneiras.</p>
               </div>

@@ -33,15 +33,6 @@ export function Motion() {
           .from("[data-intro]", { y: 22, opacity: 0.5, duration: 0.55, stagger: 0.07, ease: "power3.out", clearProps: "transform,opacity" }, "-=0.26");
       }
 
-      const nextSection = document.querySelector(".hero-reveal");
-      if (nextSection) {
-        gsap.to(".hero-visual, .hero-video-layer", {
-          yPercent: -5,
-          ease: "none",
-          scrollTrigger: { trigger: nextSection, start: "top bottom", end: "top 36%", scrub: true },
-        });
-      }
-
       for (const element of gsap.utils.toArray<HTMLElement>("[data-reveal]")) {
         if (element.getBoundingClientRect().top <= window.innerHeight) continue;
         gsap.from(element, {
