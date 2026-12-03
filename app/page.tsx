@@ -14,8 +14,9 @@ import { FloatingWhatsApp } from "./floating-whatsapp";
 import { Wordmark } from "./wordmark";
 import { site } from "../lib/site";
 
-const directions = "https://www.google.com/maps/search/?api=1&query=" +
-  encodeURIComponent(`${site.name}, ${site.address.street}, ${site.address.city}, ${site.address.state}`);
+const mapQuery = encodeURIComponent("Auto Mecânica Dumont, Rua Santos Dumont 296, Pederneiras, SP");
+const directions = `https://www.google.com/maps/dir/?api=1&destination=${mapQuery}`;
+const mapEmbed = `https://www.google.com/maps?q=${mapQuery}&hl=pt-BR&z=17&output=embed`;
 const rizzoWhatsAppUrl = "https://wa.me/5514997567621?text=" +
   encodeURIComponent("Olá, Gustavo! Cheguei pelo site da Dumont Auto Mecânica, gostei do trabalho e gostaria de conversar com você.");
 const services = [
@@ -89,11 +90,21 @@ export default function Home() {
 
         <section className="about-section" id="oficina" aria-labelledby="about-title">
           <div className="wrap about-grid">
-            <div className="section-marker" data-reveal><span className="marker-line" /> A OFICINA</div>
-            <div data-reveal>
+            <div className="section-marker about-label" data-reveal><span className="marker-line" /> A OFICINA</div>
+            <div className="about-copy" data-reveal>
               <h2 className="display" id="about-title">No Centro de<br />Pederneiras.</h2>
               <p>A Dumont é uma oficina de manutenção e reparo automotivo. Acompanhe o dia a dia da oficina no Instagram ou fale com a equipe para agendar uma avaliação.</p>
               <a href={site.instagramUrl} className="text-link" target="_blank" rel="noopener noreferrer"><IconBrandInstagram aria-hidden="true" size={20} /> Acompanhar no Instagram <IconArrowUpRight aria-hidden="true" size={17} /></a>
+            </div>
+            <div className="about-map" data-reveal>
+              <iframe
+                title="Localização da Auto Mecânica Dumont no Google Maps"
+                src={mapEmbed}
+                loading="lazy"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+              />
+              <a href={directions} className="text-link" target="_blank" rel="noopener noreferrer"><IconMapPin aria-hidden="true" size={17} /> Traçar rota no Google Maps <IconArrowUpRight aria-hidden="true" size={16} /></a>
             </div>
           </div>
         </section>

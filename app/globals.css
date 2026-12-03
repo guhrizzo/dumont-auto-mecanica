@@ -156,7 +156,12 @@ a:focus-visible, summary:focus-visible { outline: 2px solid currentColor; outlin
 .service-list > .text-link { margin-top: 16px; }
 
 .about-section { background: #201e1d; color: white; padding: clamp(64px, 10vw, 150px) 0; }
-.about-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 24px; align-items: start; }
+.about-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); grid-template-areas: "label copy" "map map"; gap: clamp(24px, 4vw, 58px) 24px; align-items: start; }
+.about-label { grid-area: label; }
+.about-copy { grid-area: copy; }
+.about-map { grid-area: map; min-width: 0; }
+.about-map iframe { display: block; width: 100%; height: clamp(310px, 38vw, 490px); border: 1px solid #ffffff30; background: #2c2927; }
+.about-map .text-link { margin-top: 8px; }
 .about-section p { max-width: 48ch; margin: 28px 0 16px; color: #dedad5; }
 .about-section .text-link:hover { color: #ff8b8e; }
 .contact-section { background: var(--red); color: white; padding: clamp(64px, 9vw, 125px) 0 44px; }
@@ -244,6 +249,7 @@ a:focus-visible, summary:focus-visible { outline: 2px solid currentColor; outlin
   .section-heading { margin-bottom: 27px; }
   .section-heading h2, .about-section h2, .contact-section h2 { font-size: clamp(3.5rem, 12.6vw, 6rem); }
   .service-grid, .about-grid { grid-template-columns: 1fr; }
+  .about-grid { grid-template-areas: "label" "copy" "map"; }
   .service-grid .detail-photo { height: auto; aspect-ratio: 1.3; }
   .service-list summary { min-height: 63px; }
   .contact-main { display: flex; gap: 23px; margin-bottom: 33px; }
