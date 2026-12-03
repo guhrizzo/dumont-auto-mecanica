@@ -2,6 +2,8 @@
 
 Proposta de site responsivo para a oficina de Pederneiras, SP. Usa Next.js, Tailwind CSS, GSAP, Lenis e Tabler Icons.
 
+A [prévia pública](https://dumont-auto-mecanica.vercel.app/) está na Vercel, vinculada à branch `main` deste repositório.
+
 ## Rodar localmente
 
 Requer Node.js 22 ou superior.
