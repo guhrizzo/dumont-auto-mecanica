@@ -1,7 +1,6 @@
 import Image from "next/image";
 import {
   IconArrowDown,
-  IconArrowDownRight,
   IconArrowUp,
   IconArrowUpRight,
   IconBrandInstagram,
@@ -10,6 +9,7 @@ import {
   IconPlus,
 } from "@tabler/icons-react";
 import { Motion } from "./motion";
+import { HeroVideo } from "./hero-video";
 import { Wordmark } from "./wordmark";
 import { site } from "../lib/site";
 
@@ -34,27 +34,29 @@ export default function Home() {
         <a href={site.whatsappUrl} className="button button-top" aria-label="Chamar no WhatsApp" target="_blank" rel="noopener noreferrer"><IconBrandWhatsapp aria-hidden="true" size={17} /> <span>WhatsApp</span><IconArrowUpRight aria-hidden="true" className="top-arrow" size={15} /></a>
       </header>
       <main id="conteudo">
-        <section className="wrap hero" aria-labelledby="hero-title">
-          <div className="hero-kicker flex items-center justify-between"><span><i /> OFICINA MECÂNICA</span><span className="hero-location">PEDERNEIRAS, SP <IconMapPin aria-hidden="true" size={13} /></span></div>
-          <h1 id="hero-title" className="display hero-title" data-intro>DUMONT</h1>
-          <div className="hero-grid">
-            <div className="hero-copy" data-intro>
-              <div>
-                <p className="display hero-line">Seu carro.<br /> Em boas mãos.</p>
+        <div className="hero-stage">
+          <section className="hero" aria-labelledby="hero-title">
+            <div className="hero-visual">
+              <Image src="/oficina.webp" alt="" fill preload sizes="100vw" />
+            </div>
+            <HeroVideo />
+            <div className="hero-shade" aria-hidden="true" />
+            <div className="wrap hero-content">
+              <div className="hero-kicker flex items-center justify-between"><span><i /> OFICINA MECÂNICA</span><span className="hero-location">PEDERNEIRAS, SP <IconMapPin aria-hidden="true" size={13} /></span></div>
+              <div className="hero-copy" data-intro>
+                <h1 id="hero-title" className="display hero-title">DUMONT</h1>
+                <p className="display hero-line">Seu carro. Em boas mãos.</p>
                 <p className="body-copy">Manutenção e reparo automotivo no Centro de Pederneiras.</p>
               </div>
-              <a href={site.whatsappUrl} className="button button-red" target="_blank" rel="noopener noreferrer">Agendar avaliação <IconArrowUpRight aria-hidden="true" size={20} /></a>
+              <div className="hero-actions" data-intro>
+                <a href={site.whatsappUrl} className="button button-red" target="_blank" rel="noopener noreferrer">Agendar avaliação <IconArrowUpRight aria-hidden="true" size={20} /></a>
+              </div>
+              <a className="photo-link" href="#servicos">Ver serviços <IconArrowDown aria-hidden="true" size={20} stroke={1.7} /></a>
             </div>
-            <div className="hero-photo" data-intro>
-              <Image src="/oficina.webp" alt="Carro grafite com o capô aberto em uma oficina, imagem ilustrativa" fill preload sizes="(max-width: 760px) 94vw, (max-width: 1440px) 68vw, 925px" />
-              <span className="photo-corner" aria-hidden="true" />
-              <a className="photo-link" href="#servicos" aria-label="Ver serviços"><IconArrowDown aria-hidden="true" size={23} stroke={1.7} /></a>
-            </div>
-          </div>
-          <div className="hero-bottom flex justify-between"><span>MANUTENÇÃO E REPARO AUTOMOTIVO</span><a href="#servicos">EXPLORAR SERVIÇOS <IconArrowDownRight aria-hidden="true" size={16} /></a></div>
-        </section>
+          </section>
+        </div>
 
-        <section className="service-section" id="servicos" aria-labelledby="services-title">
+        <section className="service-section hero-reveal" id="servicos" aria-labelledby="services-title">
           <div className="wrap">
             <div className="section-marker" data-reveal><span className="marker-line" /> SERVIÇOS</div>
             <div className="section-heading flex justify-between" data-reveal>
