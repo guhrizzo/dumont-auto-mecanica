@@ -107,7 +107,10 @@ export default function Home() {
       </main>
       <footer className="wrap footer flex items-center justify-between">
         <a href="#inicio" aria-label="Dumont Auto Mecânica, início"><Wordmark /></a>
-        <p>Imagens ilustrativas.</p>
+        <p>
+          <span className="block">Feito pela <strong>RizzoWeb</strong></span>
+          <span className="block">Imagens ilustrativas.</span>
+        </p>
         <a className="text-link" href="#inicio">Voltar ao topo <IconArrowUp aria-hidden="true" size={16} /></a>
       </footer>
       <Motion />
